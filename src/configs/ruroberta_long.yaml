@@ -1,0 +1,40 @@
+seed: 42
+baseline: 0.8767
+cpu_workers: 2
+cpu_model_threads: 3
+l2_trials: 3
+seconds: 86400
+encoder_timeout: 7200
+stack_timeout: 14400
+regularization: 0.002
+encoder:
+  runner: ruroberta_long
+  model: ai-forever/ruRoberta-large
+  revision: 5192d064ca6ac67c14c40e017ce41612e010f05f
+  epochs: 3
+  max_seq_len: 512
+  stride: 256
+  max_span_tokens: 24
+  amp: true
+  micro_batch: 8
+  gradient_accumulation: 4
+  predict_batch: 12
+  learning_rate: 0.00003
+  label_smoothing: 0.03
+  vertical_weights:
+    Services: 1.8
+  top_k: 14
+level2:
+  l2_catboost:
+    runner: l2_catboost
+    iterations: 500
+  l2_lgbm:
+    runner: l2_lgbm
+    iterations: 420
+  l2_tabm:
+    runner: l2_tabdl
+    micro_batch: 128
+    predict_batch: 256
+    gradient_accumulation: 1
+    epochs: 7
+    learning_rate: 0.001

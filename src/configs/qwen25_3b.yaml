@@ -1,0 +1,17 @@
+name: qwen25_3b
+model: Qwen/Qwen2.5-3B-Instruct
+revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+seed: 42
+max_seq_len: 512
+max_new_tokens: 18
+micro_batch: 2
+predict_batch: 2
+score_batch: 3
+gradient_accumulation: 12
+learning_rate: 0.00015
+weight_decay: 0.01
+epochs: 1
+lora_rank: 16
+oversample: 0.0
+num_beams: 4
+top_k: 8

@@ -1,0 +1,13 @@
+name: rubert_tiny2
+model: cointegrated/rubert-tiny2
+revision: e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae
+seed: 42
+max_seq_len: 384
+max_span_tokens: 24
+micro_batch: 24
+predict_batch: 32
+gradient_accumulation: 2
+learning_rate: 0.00012
+weight_decay: 0.01
+epochs: 4
+top_k: 12

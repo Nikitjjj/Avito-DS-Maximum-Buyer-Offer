@@ -1,0 +1,154 @@
+seed: 42
+seconds: 36000
+reserve_seconds: 5400
+finalize_seconds: 1800
+cpu_workers: 2
+cpu_model_threads: 3
+max_gpu_workers: 1
+blend_trials: 16
+l2_trials: 3
+baseline: 0.8767
+models:
+  ruelectra:
+    runner: encoder
+    model: ai-forever/ruElectra-large
+    revision: 558aeaa464d28e9399a93fa5e806cda0d11c372b
+    seconds: 2600
+    max_seq_len: 512
+    max_span_tokens: 24
+    micro_batch: 8
+    gradient_accumulation: 4
+    predict_batch: 12
+    learning_rate: 3.0e-05
+    label_smoothing: 0.03
+    rdrop: 0.1
+    epochs: 3
+    top_k: 14
+    training_share: 0.6
+  rubert:
+    runner: encoder
+    model: ai-forever/ruBert-large
+    revision: efdc76b4678bc5c9a51642a4a5364371a89cea96
+    seconds: 2600
+    max_seq_len: 512
+    max_span_tokens: 24
+    micro_batch: 8
+    gradient_accumulation: 4
+    predict_batch: 12
+    learning_rate: 3.0e-05
+    label_smoothing: 0.03
+    rdrop: 0.1
+    epochs: 3
+    top_k: 14
+    training_share: 0.6
+  xlm_roberta:
+    runner: encoder
+    model: FacebookAI/xlm-roberta-large
+    revision: c23d21b0620b635a76227c604d44e43a9f0ee389
+    seconds: 2600
+    max_seq_len: 512
+    max_span_tokens: 24
+    micro_batch: 8
+    gradient_accumulation: 4
+    predict_batch: 12
+    learning_rate: 3.0e-05
+    label_smoothing: 0.03
+    rdrop: 0.1
+    epochs: 3
+    top_k: 14
+    training_share: 0.6
+  marked_cross:
+    runner: cross_reranker
+    model: cointegrated/rubert-tiny2
+    revision: e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae
+    candidates: 10
+    max_seq_len: 512
+    micro_batch: 16
+    gradient_accumulation: 2
+    predict_batch: 32
+    epochs: 3
+    learning_rate: 5.0e-05
+    seconds: 6600
+  qwen3_4b:
+    runner: llm
+    model: unsloth/Qwen3-4B-bnb-4bit
+    revision: cad0bedfdd862093a12af478cb974ab2addd0e0a
+    micro_batch: 1
+    gradient_accumulation: 8
+    predict_batch: 6
+    score_batch: 8
+    max_seq_len: 640
+    max_new_tokens: 16
+    lora_rank: 16
+    oversample: 0.7
+    learning_rate: 0.00015
+    epochs: 1
+    seconds: 9300
+    training_share: 0.36
+  qwen25_7b:
+    runner: llm
+    model: unsloth/Qwen2.5-7B-Instruct-bnb-4bit
+    revision: bdd404162d94997f390efbfa660eb3f21cbbc81d
+    micro_batch: 1
+    gradient_accumulation: 8
+    predict_batch: 1
+    score_batch: 1
+    max_seq_len: 640
+    max_new_tokens: 16
+    lora_rank: 16
+    oversample: 0.7
+    learning_rate: 0.00012
+    epochs: 1
+    seconds: 6900
+    training_share: 0.36
+level2:
+  l2_catboost:
+    runner: l2_catboost
+    iterations: 500
+  l2_lgbm:
+    runner: l2_lgbm
+    iterations: 420
+  l2_tabm:
+    runner: l2_tabdl
+    micro_batch: 128
+    predict_batch: 256
+    gradient_accumulation: 1
+    epochs: 7
+    learning_rate: 0.001
+reports_dir: artifacts/encoder_stack/reports
+logs_dir: artifacts/encoder_stack/logs
+preflight_dir: artifacts/preflight_without_ruroberta
+deferred_models:
+  ruroberta_v2:
+    runner: encoder
+    model: ai-forever/ruRoberta-large
+    revision: 5192d064ca6ac67c14c40e017ce41612e010f05f
+    seconds: 4860
+    max_seq_len: 512
+    max_span_tokens: 24
+    micro_batch: 8
+    gradient_accumulation: 4
+    predict_batch: 12
+    learning_rate: 3.0e-05
+    label_smoothing: 0.03
+    rdrop: 0.1
+    epochs: 3
+    top_k: 14
+    training_share: 0.6
+  ruroberta_prefix:
+    runner: encoder
+    model: ai-forever/ruRoberta-large
+    revision: 5192d064ca6ac67c14c40e017ce41612e010f05f
+    seconds: 540
+    max_seq_len: 512
+    max_span_tokens: 24
+    micro_batch: 16
+    gradient_accumulation: 2
+    predict_batch: 24
+    learning_rate: 0.0005
+    label_smoothing: 0.03
+    rdrop: 0.1
+    epochs: 3
+    top_k: 14
+    prefix: 12
+    training_share: 0.6

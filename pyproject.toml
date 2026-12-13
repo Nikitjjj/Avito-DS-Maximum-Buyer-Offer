@@ -1,0 +1,40 @@
+[project]
+name = "avito-target-price"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "catboost==1.2.8",
+    "numpy==2.3.3",
+    "pandas==2.3.3",
+    "pyarrow==21.0.0",
+    "pyyaml==6.0.3",
+    "scikit-learn==1.7.2",
+    "scipy==1.16.2",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch==2.11.0",
+    "transformers==5.12.1",
+    "accelerate==1.16.0",
+    "peft==0.22.0",
+    "bitsandbytes==0.50.2",
+    "sentencepiece==0.2.1",
+    "protobuf==7.34.1",
+]
+stacking = [
+    "lightgbm>=4.7.0",
+    "optuna>=5.1.0",
+    "rtdl-num-embeddings>=0.0.12",
+    "tabm>=0.0.3",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

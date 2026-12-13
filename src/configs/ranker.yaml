@@ -1,0 +1,7 @@
+name: ranker
+seed: 42
+iterations: 950
+depth: 7
+threads: 6
+learning_rate: 0.06
+top_k: 12

@@ -1,0 +1,13 @@
+name: ruroberta
+model: ai-forever/ruRoberta-large
+revision: 5192d064ca6ac67c14c40e017ce41612e010f05f
+seed: 42
+max_seq_len: 384
+max_span_tokens: 24
+micro_batch: 4
+predict_batch: 8
+gradient_accumulation: 8
+learning_rate: 0.00002
+weight_decay: 0.01
+epochs: 2
+top_k: 12

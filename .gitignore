@@ -1,0 +1,8 @@
+.venv/
+.hf/
+__pycache__/
+data/
+artifacts/*
+!artifacts/.gitkeep
+answer.csv
+qwen_presence.json

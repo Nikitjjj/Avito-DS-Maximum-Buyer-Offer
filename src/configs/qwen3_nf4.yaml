@@ -1,0 +1,17 @@
+name: qwen3_nf4
+model: unsloth/Qwen3-4B-bnb-4bit
+revision: cad0bedfdd862093a12af478cb974ab2addd0e0a
+seed: 42
+max_seq_len: 512
+max_new_tokens: 18
+micro_batch: 2
+predict_batch: 2
+score_batch: 3
+gradient_accumulation: 12
+learning_rate: 0.00015
+weight_decay: 0.01
+epochs: 1
+lora_rank: 16
+oversample: 0.0
+num_beams: 4
+top_k: 8

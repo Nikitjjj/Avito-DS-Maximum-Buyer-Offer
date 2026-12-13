@@ -1,0 +1,17 @@
+name: qwen25_7b_nf4
+model: unsloth/Qwen2.5-7B-Instruct-bnb-4bit
+revision: bdd404162d94997f390efbfa660eb3f21cbbc81d
+seed: 42
+max_seq_len: 512
+max_new_tokens: 18
+micro_batch: 1
+predict_batch: 1
+score_batch: 2
+gradient_accumulation: 16
+learning_rate: 0.00012
+weight_decay: 0.01
+epochs: 1
+lora_rank: 16
+oversample: 0.0
+num_beams: 3
+top_k: 8

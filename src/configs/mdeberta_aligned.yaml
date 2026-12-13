@@ -1,0 +1,14 @@
+name: mdeberta_aligned
+model: microsoft/mdeberta-v3-base
+revision: a0484667b22365f84929a935b5e50a51f71f159d
+seed: 42
+max_seq_len: 384
+max_span_tokens: 24
+micro_batch: 6
+predict_batch: 10
+gradient_accumulation: 6
+learning_rate: 0.000025
+weight_decay: 0.01
+epochs: 1
+top_k: 12
+trim_token_offsets: true
